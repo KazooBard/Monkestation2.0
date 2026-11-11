@@ -103,7 +103,7 @@ GLOBAL_DATUM_INIT(slimeperson_managers, /alist, alist())
 	if(!.)
 		return
 	var/mob/living/carbon/human/owner = src.owner
-	if(!ishuman(owner) || IS_BLOODSUCKER(owner))
+	if(!ishuman(owner))
 		return FALSE
 	if(owner.blood_volume >= BLOOD_VOLUME_SLIME_SPLIT)
 		return TRUE
@@ -175,9 +175,6 @@ GLOBAL_DATUM_INIT(slimeperson_managers, /alist, alist())
 	button_icon = 'icons/mob/actions/actions_slime.dmi'
 	background_icon_state = "bg_alien"
 	overlay_icon_state = "bg_alien_border"
-
-/datum/action/innate/swap_body/IsAvailable(feedback)
-	return ..() && !IS_BLOODSUCKER(owner)
 
 /datum/action/innate/swap_body/Activate()
 	var/datum/species/oozeling/slime/slime = astype(astype(owner, /mob/living/carbon/human)?.dna?.species)
